@@ -1,0 +1,115 @@
+/*
+ * Стили для liquid-glass-checkout.tsx.
+ * В оригинале компонента CSS вставлялся через <style dangerouslySetInnerHTML>.
+ * Наша CSP (style-src 'self') блокирует встроенные стили, а B1.1 запрещает
+ * dangerouslySetInnerHTML без DOMPurify. Поэтому стили вынесены в обычный файл.
+ */
+
+/* ===== водяная карта ===== */
+.nc-scene{position:relative;perspective:1100px;flex:none;-webkit-tap-highlight-color:transparent}
+.nc-shadow{position:absolute;left:8%;right:8%;bottom:-6%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,40,100,.42),rgba(0,40,100,0));filter:blur(14px);z-index:0;pointer-events:none}
+.nc-scene[data-theme="deep"] .nc-shadow{background:radial-gradient(closest-side,rgba(0,10,40,.6),rgba(0,10,40,0))}
+.nc-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;z-index:1}
+.nc-face{position:absolute;inset:0;border-radius:var(--nc-r);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:var(--nc-fg)}
+.nc-front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.nc-edge{position:absolute;inset:0;border-radius:var(--nc-r);transform:translateZ(-2.5px);background:rgba(160,200,235,.9);box-shadow:0 0 0 .6px rgba(255,255,255,.6)}
+.nc-water{position:absolute;inset:0;display:block}
+.nc-fallback{display:none;position:absolute;inset:0}
+.nc-fallback>span{position:absolute;left:0;right:0;bottom:0;transition:height .6s ease}
+.nc-scene[data-gl="off"] .nc-water{display:none}
+.nc-scene[data-gl="off"] .nc-fallback{display:block}
+.nc-ui{position:absolute;inset:0;padding:7% 7.5% 6.5%;display:flex;flex-direction:column;font-family:ui-sans-serif,-apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;pointer-events:none}
+.nc-top{display:flex;justify-content:space-between;align-items:center}
+.nc-logo{display:inline-flex;align-items:center;gap:.35em;font-weight:650;font-size:1.06em;letter-spacing:-.02em}
+.nc-bird{display:inline-block;font-size:1.1em;line-height:1}
+.nc-cl{display:inline-block;width:1.4em;height:1.4em;color:var(--nc-soft)}
+.nc-chip{display:block;width:13%;aspect-ratio:4/3;margin-top:8%;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.nc-num{margin-top:auto;font-size:1.36em;font-weight:520;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 2px rgba(0,30,80,.18)}
+.nc-bottom{display:flex;align-items:flex-end;gap:7%;margin-top:5.5%}
+.nc-field{display:flex;flex-direction:column;gap:.25em;min-width:0}
+.nc-lbl{font-size:.56em;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--nc-soft)}
+.nc-val{font-size:.84em;font-weight:560;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nc-name{max-width:11em;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.nc-brand{margin-left:auto;font-weight:750;font-style:italic;font-size:1.02em;letter-spacing:.02em;white-space:nowrap}
+.nc-back{transform:translateZ(-5px) rotateY(180deg);background:var(--nc-back);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-family:ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif}
+.nc-stripe{position:absolute;left:0;right:0;top:12%;height:19%;background:linear-gradient(180deg,#0B132B,#1A2A50)}
+.nc-sigrow{position:absolute;left:7%;right:7%;top:42%;display:flex;align-items:center;gap:4%}
+.nc-sig{flex:1;height:2.3em;border-radius:6px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.85) 0 6px,rgba(220,235,250,.85) 6px 12px)}
+.nc-cvc{min-width:3.6em;height:2.3em;display:grid;place-items:center;border-radius:6px;background:#fff;color:#0B132B;font-weight:650;font-style:italic;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.nc-fine{position:absolute;left:7%;right:7%;bottom:8%;margin:0;font-size:.56em;color:var(--nc-soft);letter-spacing:.02em}
+
+/* ===== панель оплаты ===== */
+.nimbus-pay{--p-fg:#0B132B;--p-soft:rgba(11,19,43,.6);--p-faint:rgba(11,19,43,.42);--p-line:rgba(11,19,43,.1);--p-tint:rgba(255,255,255,.18);--p-rim:rgba(255,255,255,.72);--p-err:#E5484D;
+  position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:56px;width:100%;
+  font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--p-fg);-webkit-tap-highlight-color:transparent}
+.nimbus-pay[data-tone="dark"]{--p-fg:#F1F7FF;--p-soft:rgba(241,247,255,.66);--p-faint:rgba(241,247,255,.45);--p-line:rgba(241,247,255,.12);--p-tint:rgba(10,18,40,.3);--p-rim:rgba(255,255,255,.3)}
+.nimbus-pay[data-stacked="true"]{flex-direction:column;gap:28px}
+.nimbus-pay *{box-sizing:border-box}
+.lc-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.lc-panel{position:relative;isolation:isolate;width:400px;max-width:100%;padding:26px 24px 22px;border-radius:28px}
+.lc-glass{position:absolute;inset:0;border-radius:inherit;z-index:-2;background:var(--p-tint);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2) brightness(1.06);backdrop-filter:blur(14px) saturate(1.2) brightness(1.06);
+  box-shadow:inset 0 1px 1px var(--p-rim),inset 0 0 0 1px rgba(255,255,255,.2),0 22px 50px -24px rgba(0,40,90,.55),0 2px 6px rgba(0,40,90,.08)}
+.lc-water{position:absolute;left:-14px;top:-14px;z-index:-1;pointer-events:none}
+.nimbus-pay[data-gl="off"] .lc-water{display:none}
+.lc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.lc-merchant{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lc-kicker{font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--p-faint)}
+.lc-mname{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-amount{font-size:28px;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.lc-section{grid-column:1/-1;margin:6px 0 -4px;font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--p-faint)}
+.lc-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}
+.lc-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lc-f.lc-wide{grid-column:1/-1}
+.lc-l{font-size:12px;font-weight:600;color:var(--p-soft);letter-spacing:.01em}
+.lc-box{position:relative;display:flex;align-items:center;height:46px;border-radius:14px;
+  box-shadow:inset 0 0 0 1px var(--p-line),inset 0 1px 2px rgba(0,40,90,.06);background:rgba(255,255,255,.12);transition:box-shadow .25s}
+.lc-box[data-invalid="true"]{box-shadow:inset 0 0 0 1.5px var(--p-err)}
+.lc-in{all:unset;box-sizing:border-box;width:100%;height:100%;padding:0 14px;font-size:15px;font-weight:520;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--p-fg);caret-color:#00A2FF}
+.lc-in::placeholder{color:var(--p-faint);opacity:1}
+.lc-in:disabled{opacity:.6}
+select.lc-in{cursor:pointer;padding-right:34px;line-height:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.lc-in option{color:#0B132B}
+.lc-box-select::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--p-soft);border-bottom:2px solid var(--p-soft);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.lc-tag{position:absolute;right:12px;font-size:11px;font-weight:750;font-style:italic;letter-spacing:.02em;color:var(--p-soft);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lc-tag[data-on="false"]{opacity:0;transform:scale(.6)}
+.lc-err{min-height:16px;margin-top:2px;font-size:12px;color:var(--p-err)}
+.lc-pay{all:unset;position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:4px;border-radius:999px;cursor:pointer;
+  font-size:16px;font-weight:620;letter-spacing:-.01em;color:var(--p-fg);background-color:rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,162,255,.14),0 8px 20px -10px rgba(0,70,140,.45);
+  transition:color .35s,background-color .45s,box-shadow .45s}
+.lc-pay:focus-visible{outline:2px solid #00A2FF;outline-offset:3px}
+.lc-pay[data-phase="processing"],.lc-pay[data-phase="success"]{color:#fff;cursor:default}
+.nimbus-pay .lc-pay[data-phase="success"]{background-color:transparent;box-shadow:none}
+.lc-foot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:var(--p-faint);text-align:center}
+.lc-foot[data-ok="true"]{color:var(--p-fg);font-weight:600}
+.lc-ok-ico{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#18B26B;color:#fff}
+.lc-pay-label{display:inline-flex;align-items:center;gap:8px;transition:opacity .25s,transform .35s}
+.lc-check{stroke-dasharray:24;stroke-dashoffset:24;animation:lcDraw .5s .25s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes lcDraw{to{stroke-dashoffset:0}}
+.lc-dots{display:inline-flex;gap:3px}.lc-dots i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:lcDot 1s infinite}
+.lc-dots i:nth-child(2){animation-delay:.15s}.lc-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lcDot{0%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.lc-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:420px){
+  .lc-panel{padding:22px 16px 18px}
+  .lc-amount{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nc-fallback>span,.lc-tag,.lc-pay,.lc-pay-label{transition:none}
+  .lc-check{animation:none;stroke-dashoffset:0}
+  .lc-dots i{animation:none}
+}
+
+/* ===== карта Shyn: фото гор с красным солнцем вместо воды ===== */
+.nc-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+/* затемнение сверху (логотип) и снизу (номер, имя), чтобы белый текст читался на снегу */
+.nc-photo-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 46%,rgba(0,0,0,.62) 100%)}
+/* цвета текста одни для всех платёжных систем: фон теперь всегда фото */
+.nc-scene .nc-front{--nc-fg:#fff;--nc-soft:rgba(255,255,255,.8);color:#fff}
+.nc-scene .nc-front .nc-ui{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.nc-scene .nc-front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.nc-scene .nc-edge{background:#2c2d31;box-shadow:0 0 0 .6px rgba(255,255,255,.18)}
+.nc-scene .nc-back{background:linear-gradient(160deg,#3d3e43,#18191c)}
+.nc-scene .nc-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0))}

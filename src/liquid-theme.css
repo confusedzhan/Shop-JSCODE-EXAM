@@ -1,0 +1,402 @@
+/*
+ * Тема «Liquid Glass» для всего сайта — в стиле формы оплаты (components/ui/liquid-glass-checkout).
+ * Подключается после index.css и переопределяет цвета, фон, карточки, кнопки и поля.
+ * Тёмная версия: стекло = полупрозрачный графит + backdrop-filter (размытие того, что под панелью)
+ * + тонкая светлая кромка сверху + глубокая чёрная тень снизу. Акценты серебристые.
+ * Всё — обычный CSS из файла, поэтому CSP (style-src 'self') его пропускает.
+ */
+
+:root {
+  color-scheme: dark;
+  --brand: #d5d8dd;
+  --brand-dark: #e4e6ea;
+  --brand-soft: rgb(255 255 255 / 8%);
+  --bg: #0b0c0e;
+  --surface: rgb(20 21 24 / 66%);
+  --text: #ececee;
+  --muted: rgb(236 236 238 / 62%);
+  --border: rgb(255 255 255 / 9%);
+  --line: rgb(255 255 255 / 10%);
+  --danger: #ff6b70;
+  --danger-soft: rgb(255 90 95 / 14%);
+  --warn: #f0b44c;
+  --warn-soft: rgb(240 180 76 / 14%);
+  --ok: #4cd08a;
+  --ok-soft: rgb(76 208 138 / 14%);
+  --info-soft: rgb(255 255 255 / 6%);
+  --radius: 24px;
+  --glass-blur: blur(18px) saturate(1.05) brightness(0.85);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), inset 0 0 0 1px rgb(255 255 255 / 5%), 0 22px 50px -26px rgb(0 0 0 / 85%), 0 2px 6px rgb(0 0 0 / 30%);
+  /* серебристая кнопка */
+  --silver: linear-gradient(180deg, #f4f5f7, #d6d9de 60%, #bcc1c8);
+  --shadow: var(--glass-shadow);
+  font-family: ui-sans-serif, -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- фон: «вода» под стеклом ---------- */
+html { background: #0b0c0e; }
+/* body прозрачный: иначе его фон закроет слой с фото (body::before с z-index: -1) */
+body {
+  background: transparent;
+  color: var(--text);
+}
+/*
+ * Фото гор как неподвижный фон всего сайта.
+ * Используется fixed-псевдоэлемент, а не background-attachment: fixed — так фон
+ * не дёргается и работает в Safari на iPhone. Поверх фото — светлая дымка,
+ * чтобы текст на стеклянных панелях читался. Картинка лежит в src/assets:
+ * Vite добавит хеш к имени файла, а CSP (img-src 'self') её пропускает.
+ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./assets/bg-mountains.webp') center 35% / cover no-repeat, #020a13;
+}
+/* Светлая дымка поверх фото — отдельным слоем, чтобы на заставке её убрать */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(6 7 9 / 40%) 0%, rgb(6 7 9 / 60%) 45%, rgb(6 7 9 / 78%) 100%);
+  transition: opacity 0.8s ease;
+}
+@media (max-width: 900px) {
+  body::before { background: url('./assets/bg-mountains-small.webp') 50% 40% / cover no-repeat, #020a13; }
+}
+/* Вертикальный экран (телефон): горизонтальное фото при cover обрезает логотип.
+   Поэтому фото стоит внизу шириной 160% экрана (логотип помещается целиком),
+   а выше — ночное небо того же цвета, что верхний край снимка (#020b14). */
+@media (max-aspect-ratio: 3/4) {
+  body::before {
+    /* фото высотой 90vw (160vw × 941/1672); его верхний край плавно растворяется в небе */
+    background:
+      linear-gradient(0deg, transparent calc(90vw - 90px), #020b14 90vw),
+      url('./assets/bg-mountains-small.webp') 50% 100% / 160vw auto no-repeat,
+      radial-gradient(120% 60% at 30% 20%, rgb(90 140 200 / 18%), transparent 70%),
+      linear-gradient(180deg, #01050b 0%, #020912 55%, #020b14 100%);
+  }
+}
+
+/* Общий «стеклянный» вид */
+.card,
+.header,
+.footer,
+.review,
+.status,
+.filters,
+.table,
+.note,
+.strength,
+.success-card {
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
+}
+
+h1, h2, h3 { letter-spacing: -0.02em; }
+h1 { font-weight: 700; letter-spacing: -0.035em; }
+a { color: var(--brand-dark); }
+a:hover { color: #fff; }
+code { background: rgb(255 255 255 / 8%); box-shadow: inset 0 0 0 1px var(--line); }
+pre { background: rgb(0 0 0 / 35%); box-shadow: inset 0 0 0 1px var(--line); }
+:focus-visible { outline: 2px solid #e4e6ea; outline-offset: 3px; }
+
+/* ---------- шапка и подвал ---------- */
+.header {
+  background: rgb(12 13 15 / 74%);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 6%), 0 10px 30px -20px rgb(0 0 0 / 80%);
+}
+.logo-mark {
+  background: linear-gradient(160deg, #2e9bff, #0050cc);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%), 0 6px 14px -6px rgb(0 0 0 / 80%);
+  border-radius: 14px;
+}
+.nav-link { border-radius: 999px; }
+.nav-link:hover { background: rgb(255 255 255 / 7%); }
+.nav-link.active {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), inset 0 0 0 1px rgb(255 255 255 / 10%), 0 6px 16px -10px rgb(0 0 0 / 80%);
+}
+.badge { background: var(--silver); color: #0b0c0e; }
+.menu-toggle { background: rgb(255 255 255 / 7%); color: var(--text); border-color: var(--border); border-radius: 14px; }
+.nav { background: transparent; }
+
+.footer {
+  color: var(--muted);
+  border-radius: 28px 28px 0 0;
+  border-width: 1px 0 0;
+  margin-top: 2rem;
+}
+.footer a { color: var(--brand-dark); }
+
+/* ---------- кнопки: «капля» ---------- */
+.btn {
+  border: none;
+  border-radius: 999px;
+  color: #0b0c0e;
+  background: var(--silver);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 6px rgb(0 0 0 / 14%), 0 10px 22px -12px rgb(0 0 0 / 90%);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+.btn:hover { color: #000; background: linear-gradient(180deg, #fff, #e4e6ea 60%, #cdd1d7); }
+.btn:active { transform: scale(0.98); }
+.btn-ghost {
+  color: var(--text);
+  background: rgb(255 255 255 / 7%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), inset 0 0 0 1px rgb(255 255 255 / 12%), 0 8px 20px -12px rgb(0 0 0 / 80%);
+}
+.btn-ghost:hover { color: #fff; background: rgb(255 255 255 / 13%); }
+.btn-danger-outline {
+  color: var(--danger);
+  background: rgb(255 255 255 / 4%);
+  box-shadow: inset 0 0 0 1.5px rgb(255 107 112 / 50%);
+}
+.btn-danger-outline:hover { color: var(--danger); background: var(--danger-soft); }
+.icon-btn { border-radius: 999px; }
+.icon-btn:hover { background: rgb(255 255 255 / 10%); }
+
+/* ---------- поля ввода: как в форме оплаты ---------- */
+input,
+select,
+textarea {
+  border: none;
+  border-radius: 14px;
+  color: var(--text);
+  background: rgb(255 255 255 / 5%);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 2px rgb(0 0 0 / 30%);
+  caret-color: #fff;
+  transition: box-shadow 0.25s, background 0.25s;
+}
+input::placeholder, textarea::placeholder { color: rgb(236 236 238 / 38%); }
+select option { background: #16171a; color: var(--text); }
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  background: rgb(255 255 255 / 9%);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 45%), 0 0 0 4px rgb(255 255 255 / 7%);
+}
+[aria-invalid='true'] { background: rgb(255 90 95 / 8%); box-shadow: inset 0 0 0 1.5px var(--danger); }
+.field > span:first-child { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+.switch input, .checkbox input, .radio input { box-shadow: none; accent-color: #d6d9de; }
+
+/* ---------- главная ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  border-radius: 28px;
+  padding: 2.2rem 1.8rem;
+  /* полупрозрачное графитовое стекло: фото гор просвечивает */
+  background: linear-gradient(160deg, rgb(44 46 52 / 70%), rgb(10 11 13 / 78%));
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  backdrop-filter: blur(10px) saturate(1.05);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), inset 0 0 0 1px rgb(255 255 255 / 7%), 0 26px 50px -26px rgb(0 0 0 / 90%);
+}
+/* Вода в баннере: две вращающиеся «волны» из скруглённых квадратов */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 43%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.hero::before { top: 55%; background: rgb(255 255 255 / 5%); animation: lg-wave 16s linear infinite; }
+.hero::after { top: 60%; background: rgb(255 255 255 / 4%); border-radius: 40%; animation: lg-wave 22s linear infinite reverse; }
+@keyframes lg-wave { to { rotate: 360deg; } }
+.hero h1 { text-shadow: 0 1px 2px rgb(0 0 0 / 40%); }
+
+.filters { border-radius: var(--radius); }
+.grid { gap: 1.1rem; }
+
+/* ---------- карточки товаров ---------- */
+.product-card { border-radius: var(--radius); transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.25s; }
+.product-card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), inset 0 0 0 1px rgb(255 255 255 / 12%), 0 30px 50px -26px rgb(0 0 0 / 95%); }
+.product-image {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 16%, #2b2d32), color-mix(in srgb, var(--tone) 24%, #121316));
+}
+/* Стеклянный блик сверху и «уровень воды» снизу */
+.product-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 50% at 25% 15%, rgb(255 255 255 / 12%), transparent 70%);
+}
+.product-image::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -55%;
+  height: 90%;
+  border-radius: 45%;
+  background: rgb(255 255 255 / 4%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+}
+.product-image > span { position: relative; z-index: 1; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 55%)); }
+.product-image-lg { border-radius: 28px; box-shadow: var(--glass-shadow); }
+.product-image-sm { border-radius: 14px; }
+.product-category { color: rgb(236 236 238 / 45%); font-weight: 650; letter-spacing: 0.09em; font-size: 11px; }
+.price { letter-spacing: -0.02em; }
+.stars-empty { color: rgb(255 255 255 / 16%); }
+
+.buy { background: rgb(255 255 255 / 4%); border-radius: 20px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%); }
+.qty { border: none; border-radius: 999px; background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px var(--line); }
+.qty-btn { background: transparent; color: var(--text); }
+.qty-btn:hover { background: rgb(255 255 255 / 10%); }
+.qty-input { background: transparent; box-shadow: none; }
+.qty-input:focus { box-shadow: none; background: rgb(255 255 255 / 8%); }
+
+/* ---------- метки, заметки, таблицы ---------- */
+.tag { background: rgb(255 255 255 / 8%); color: var(--text); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
+.tag-muted { color: var(--muted); }
+.tag-ok, .risk-low { background: var(--ok-soft); color: var(--ok); }
+.tag-danger, .risk-high { background: var(--danger-soft); color: var(--danger); }
+.risk-medium { background: var(--warn-soft); color: var(--warn); }
+
+.note { border-radius: 20px; }
+.note-info, .note-warn { border-color: var(--border); }
+.note-info { background: rgb(255 255 255 / 5%); }
+.note-warn { background: rgb(240 180 76 / 9%); }
+.w-info { color: #b9c2cc; }
+
+.table { border: none; border-radius: 20px; }
+.table th { background: rgb(255 255 255 / 5%); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.table th, .table td { border-bottom-color: var(--line); }
+
+
+
+
+.tabs { border-bottom-color: var(--line); }
+.tab { color: var(--muted); }
+.tab.active { color: #fff; border-bottom-color: var(--brand); }
+
+.strength { border-radius: 20px; }
+.strength-grid > div { background: rgb(255 255 255 / 5%); border-color: rgb(255 255 255 / 8%); border-radius: 14px; }
+.strength-bar span { background: rgb(255 255 255 / 10%); }
+
+.journal li { background: rgb(255 255 255 / 5%); }
+.lock { background: var(--danger-soft); }
+
+.spinner { border-color: rgb(255 255 255 / 14%); border-top-color: #e4e6ea; }
+.module-n { background: var(--silver); color: #0b0c0e; box-shadow: inset 0 1px 0 #fff; }
+.modules .module-card:hover { border-color: rgb(255 255 255 / 24%); }
+
+/* ---------- оформление заказа: фон уже даёт body ---------- */
+.checkout-stage { padding: 1rem 0; }
+/* Форма оплаты в тёмном режиме: графитовое стекло и серая кнопка «Оплатить» */
+.nimbus-pay[data-tone='dark'] { --p-tint: rgb(20 21 24 / 62%); --p-rim: rgb(255 255 255 / 10%); }
+.nimbus-pay[data-tone='dark'] .lc-glass { box-shadow: inset 0 1px 0 var(--p-rim), inset 0 0 0 1px rgb(255 255 255 / 6%), 0 22px 50px -24px rgb(0 0 0 / 85%); }
+.nimbus-pay[data-tone='dark'] .lc-box { background: rgb(255 255 255 / 5%); box-shadow: inset 0 0 0 1px var(--p-line), inset 0 1px 2px rgb(0 0 0 / 30%); }
+.nimbus-pay[data-tone='dark'] .lc-in { caret-color: #fff; }
+.nimbus-pay[data-tone='dark'] select.lc-in option { background: #16171a; color: #ececee; }
+.nimbus-pay[data-tone='dark'] .lc-pay:not([data-phase='processing'], [data-phase='success']) {
+  background-color: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), inset 0 0 0 1px rgb(255 255 255 / 14%), 0 8px 20px -10px rgb(0 0 0 / 80%);
+}
+.nimbus-pay[data-tone='dark'] .lc-pay:focus-visible { outline-color: #e4e6ea; }
+
+/* Без backdrop-filter (старые браузеры) — делаем панели плотнее, чтобы текст читался */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --surface: rgb(20 21 24 / 94%); }
+}
+
+@media (max-width: 860px) {
+  .nav {
+    background: rgb(12 13 15 / 94%);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-radius: 0 0 24px 24px;
+    box-shadow: var(--glass-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after { animation: none; }
+  .product-card, .btn { transition: none; }
+}
+
+/* Логотип-картинка */
+img.logo-mark { display: block; object-fit: cover; background: none; padding: 0; }
+
+/* ===================== заставка на главной ===================== */
+/* На главной шапка фиксированная, чтобы её появление не сдвигало страницу */
+.app[data-home='true'] .header { position: fixed; top: 0; left: 0; right: 0; }
+
+.header,
+.catalog-content {
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s linear 0s;
+}
+/* Пока заставка: шапка уезжает вверх, каталог прозрачный и чуть ниже.
+   visibility: hidden убирает скрытые кнопки из порядка Tab */
+.app[data-intro='true'] .header {
+  opacity: 0;
+  transform: translateY(-110%);
+  visibility: hidden;
+  transition: opacity 0.4s ease, transform 0.5s ease, visibility 0s linear 0.5s;
+}
+.app[data-intro='true'] .catalog-content {
+  opacity: 0;
+  transform: translateY(60px);
+}
+body:has(.app[data-intro='true'])::after { opacity: 0; }
+
+/* Первый экран: высота окна, внутри только подсказка внизу */
+.intro {
+  height: 100svh;
+  margin-top: -1.5rem; /* компенсируем верхний отступ main */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6svh;
+}
+.intro-hint {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 50%);
+  background: rgb(20 21 24 / 45%);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 0 0 1px rgb(255 255 255 / 14%), 0 12px 30px -12px rgb(0 0 0 / 80%);
+  transition: opacity 0.4s, transform 0.2s;
+}
+.intro-hint:hover { transform: translateY(-2px); }
+.intro-hint:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.intro-arrow { font-size: 1.4rem; line-height: 1; animation: lg-bounce 1.6s ease-in-out infinite; }
+@keyframes lg-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.app[data-intro='false'] .intro-hint { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .catalog-content, .intro-hint { transition: none; }
+  .intro-arrow { animation: none; }
+}
+
+/* При прокрутке к каталогу не прятать начало под фиксированную шапку */
+#catalog { scroll-margin-top: 84px; }
