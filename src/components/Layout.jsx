@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import CatalogMenu from './CatalogMenu.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { SHOP_DOMAIN, SHOP_NAME } from '../lib/config.js'
 
 function Header() {
   const { count } = useCart()
-  const { user } = useAuth()
   const [open, setOpen] = useState(false)
 
   const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')
@@ -14,13 +13,16 @@ function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link to="/" className="logo" aria-label={`${SHOP_NAME} — на главную`}>
-          <img className="logo-mark" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="40" height="40" />
-          <span>
-            <strong>{SHOP_NAME}</strong>
-            <small>снаряжение для скалолазания</small>
-          </span>
-        </Link>
+        <div className="header-left">
+          <Link to="/" className="logo" aria-label={`${SHOP_NAME} — на главную`}>
+            <img className="logo-mark" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="40" height="40" />
+            <span>
+              <strong>{SHOP_NAME}</strong>
+              <small>снаряжение для скалолазания</small>
+            </span>
+          </Link>
+          <CatalogMenu />
+        </div>
 
         <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((o) => !o)}>
           {open ? '✕' : '☰'}
@@ -29,9 +31,6 @@ function Header() {
 
         {/* Клик по любой ссылке меню закрывает мобильное меню */}
         <nav id="main-nav" className={open ? 'nav open' : 'nav'} onClick={(e) => e.target.closest('a') && setOpen(false)}>
-          <NavLink to="/" end className={navClass}>Каталог</NavLink>
-          <NavLink to="/security" className={navClass}>Безопасность</NavLink>
-          <NavLink to="/account" className={navClass}>{user ? `👤 ${user.name}` : 'Кабинет'}</NavLink>
           <NavLink to="/cart" className={({ isActive }) => `${navClass({ isActive })} cart-link`}>
             🛒 Корзина
             {count > 0 && <span className="badge" aria-label={`товаров: ${count}`}>{count}</span>}
@@ -50,10 +49,6 @@ function Footer() {
           <strong>{SHOP_NAME}</strong> · {SHOP_DOMAIN} — учебный проект по курсу «Продвинутый JavaScript».
           Бренд и товары вымышлены, оплата — имитация, данные покупателя не покидают браузер.
         </p>
-        <nav className="footer-nav">
-          <Link to="/security">Безопасность</Link>
-          <Link to="/security/policy">Политика сайта</Link>
-        </nav>
       </div>
     </footer>
   )

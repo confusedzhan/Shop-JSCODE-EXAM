@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard.jsx'
 import { EmptyState, ErrorState, Loading } from '../components/StatusView.jsx'
 import { useProducts } from '../context/ProductsContext.jsx'
@@ -40,6 +40,15 @@ export default function CatalogPage() {
       .filter((p) => !query || p.title.toLowerCase().includes(query) || p.description?.toLowerCase().includes(query))
       .sort(SORTS[sort].fn)
   }, [products, q, category, inStock, sort])
+
+  // Переход из меню «Каталог» в шапке: сразу показываем товары, минуя заставку.
+  // requestAnimationFrame — чтобы сработать после scrollTo(0, 0) в Layout
+  const location = useLocation()
+  useEffect(() => {
+    if (!location.state?.scrollToCatalog) return
+    const frame = requestAnimationFrame(() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' }))
+    return () => cancelAnimationFrame(frame)
+  }, [location])
 
   // Кнопка заставки: плавно прокрутить к каталогу
   const scrollToCatalog = () => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })
