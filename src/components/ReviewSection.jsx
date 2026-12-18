@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useFetchJson } from '../hooks/useFetchJson.js'
 import { dataUrl } from '../lib/config.js'
 import { formatDate } from '../lib/format.js'
@@ -125,7 +124,7 @@ export default function ReviewSection({ productId }) {
         </label>
       </div>
       <p className="muted small">
-        🛡️ Отзывы проходят через DOMPurify — в некоторых намеренно спрятан XSS. Подробнее: <Link to="/security/xss">Витрина XSS</Link>.
+        🛡️ Отзывы проходят через DOMPurify — в некоторых намеренно спрятан XSS, он обезвреживается.
       </p>
 
       {status === 'loading' && <Loading text="Загружаем отзывы…" />}

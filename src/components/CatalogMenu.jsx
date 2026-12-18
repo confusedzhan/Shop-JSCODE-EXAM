@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, LayoutGrid, Menu, X } from 'lucide-react'
 import { useProducts } from '../context/ProductsContext.jsx'
 import { formatPrice, pluralize } from '../lib/format.js'
+import { ProductThumb } from './ProductCard.jsx'
 import './catalog-menu.css'
 
 /**
@@ -83,7 +84,7 @@ export default function CatalogMenu() {
                   setShowItems(true)
                 }}
               >
-                <span className="catalog-cat-icon" aria-hidden="true">{products.find((p) => p.category === c)?.icon}</span>
+                <span className="catalog-cat-icon" aria-hidden="true"><ProductThumb product={products.find((p) => p.category === c)} /></span>
                 <span>{c}</span>
                 <ChevronRight size={16} className="catalog-chevron" />
               </button>
@@ -105,7 +106,7 @@ export default function CatalogMenu() {
               {items.map((p) => (
                 <li key={p.id}>
                   <Link to={`/product/${p.id}`} className="catalog-item">
-                    <span className="catalog-item-icon" aria-hidden="true">{p.icon}</span>
+                    <span className="catalog-item-icon" aria-hidden="true"><ProductThumb product={p} /></span>
                     <span className="catalog-item-text">
                       <span className="catalog-item-title">{p.title}</span>
                       <span className="catalog-item-price">
