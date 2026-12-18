@@ -84,21 +84,33 @@
     "inStock": true
   },
   {
-    "id": "jackets-1",
-    "name": "Aqshyn Storm",
-    "category": "jackets",
-    "price": 54000,
+    "id": "skis-3",
+    "name": "Aqshyn Start",
+    "category": "skis",
+    "price": 89000,
     "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
+      "140",
+      "150",
+      "160"
     ],
-    "image": "images/blackjaket.png"
+    "image": "images/skis.svg",
     "description": "Мягкие и послушные лыжи для первых спусков.",
     "inStock": true
   },
-  
+    {
+    "id": "skis-3",
+    "name": "Aqshyn Start",
+    "category": "skis",
+    "price": 89000,
+    "sizes": [
+      "140",
+      "150",
+      "160"
+    ],
+    "image": "images/skis.svg",
+    "description": "Мягкие и послушные лыжи для первых спусков.",
+    "inStock": true
+  },
   {
     "id": "jackets-2",
     "name": "Snow Barys Warm",
@@ -112,6 +124,20 @@
     "image": "images/bluejacket.png",
     "description": "Тёплая куртка синего цвета для морозных дней.",
     "inStock": true
+  },
+  {
+    "id": "jackets-1",
+    "name": "Snow Barys Warm",
+    "category": "jackets",
+    "price": 62000,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "images/bluejacket.png",
+    "description": "Тёплая куртка черного цвета двойное тепло для морозных дней.",
+    "inStock": true 
   },
   {
     "id": "jackets-3",
