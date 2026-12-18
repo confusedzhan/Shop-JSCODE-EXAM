@@ -9,7 +9,7 @@
       "155",
       "160"
     ],
-    "image": "images/snowboards.svg",
+    "image": "images/snowboard-1.png",
     "description": "Универсальный сноуборд для трасс и начинающих.",
     "inStock": true
   },
@@ -23,7 +23,7 @@
       "159",
       "163"
     ],
-    "image": "images/snowboards.svg",
+    "image": "images/snowboard-2.png",
     "description": "Широкий нос помогает держаться в свежем снегу.",
     "inStock": true
   },
@@ -37,7 +37,7 @@
       "130",
       "140"
     ],
-    "image": "images/snowboards.svg",
+    "image": "images/snowboard-3.png",
     "description": "Лёгкая доска для невысоких райдеров.",
     "inStock": false
   },
@@ -51,7 +51,7 @@
       "163",
       "170"
     ],
-    "image": "images/skis.svg",
+    "image": "images/lyzy-1.png",
     "description": "Карвинговые лыжи для подготовленных склонов.",
     "inStock": true
   },
@@ -65,11 +65,11 @@
       "172",
       "179"
     ],
-    "image": "images/skis.svg",
+    "image": "images/lyzy-2.png",
     "description": "Лыжи для катания на трассе и рядом с ней.",
     "inStock": true
   },
-  {
+    {
     "id": "skis-3",
     "name": "Aqshyn Start",
     "category": "skis",
@@ -84,22 +84,6 @@
     "inStock": true
   },
   {
-    "id": "jackets-1",
-    "name": "Aqshyn Storm",
-    "category": "jackets",
-    "price": 54000,
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "image": "images/blackjaket.png"
-    "description": "Мягкие и послушные лыжи для первых спусков.",
-    "inStock": true
-  },
-  
-  {
     "id": "jackets-2",
     "name": "Snow Barys Warm",
     "category": "jackets",
@@ -112,6 +96,20 @@
     "image": "images/bluejacket.png",
     "description": "Тёплая куртка синего цвета для морозных дней.",
     "inStock": true
+  },
+  {
+    "id": "jackets-1",
+    "name": "Snow Barys Warm",
+    "category": "jackets",
+    "price": 62000,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "images/blackjaket.png",
+    "description": "Тёплая куртка черного цвета двойное тепло для морозных дней.",
+    "inStock": true 
   },
   {
     "id": "jackets-3",
@@ -137,8 +135,8 @@
       "M",
       "L"
     ],
-    "image": "images/suits.svg",
-    "description": "Цельный комбинезон, защищает от снега на поясе.",
+    "image": "images/mankom.png",
+    "description": "Цельный комбинезон, защищает от снега, мужской черного цвета",
     "inStock": true
   },
   {
@@ -151,8 +149,8 @@
       "L",
       "XL"
     ],
-    "image": "images/suits.svg",
-    "description": "Комбинезон с вентиляцией и усиленными коленями.",
+    "image": "images/girlkom.png",
+    "description": "Комбинезон с вентиляцией и усиленными коленями, женский вариант, розового цвета.",
     "inStock": true
   },
   {
@@ -164,7 +162,7 @@
       "S",
       "M"
     ],
-    "image": "images/suits.svg",
+    "image": "images/kombezhas.png",
     "description": "Детский комбинезон со светоотражающими вставками.",
     "inStock": true
   }
