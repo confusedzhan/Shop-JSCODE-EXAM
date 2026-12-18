@@ -857,7 +857,7 @@ export function LiquidCheckout({
   }
 
   const customerFields: FieldDef[] = [
-    { k: 'name', label: 'Имя и фамилия', wide: true, input: { value: name, autoComplete: 'name', placeholder: 'Айгерим Ахметова', maxLength: 80, onChange: (e) => { setName(e.target.value); clearError('name') } } },
+    { k: 'name', label: 'Имя и фамилия', wide: true, input: { value: name, autoComplete: 'name', placeholder: 'Омар Жанахмет', maxLength: 80, onChange: (e) => { setName(e.target.value); clearError('name') } } },
     { k: 'phone', label: 'Телефон', wide: false, input: { value: phone, type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+7 7XX XXX-XX-XX', onChange: (e) => { setPhone(formatPhone(e.target.value)); clearError('phone') } } },
     { k: 'city', label: 'Город', wide: false, options: cities, value: city, onSelect: (v) => { setCity(v); clearError('city') } },
   ]
