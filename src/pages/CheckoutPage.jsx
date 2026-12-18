@@ -53,7 +53,7 @@ export default function CheckoutPage() {
         <div className="checkout-stage">
           <LiquidCheckout
             amount={total}
-            merchant="Shyn · снаряжение для скалолазания"
+            merchant="Shyn · горное снаряжение"
             cities={CITIES}
             initialName=""
             formatPhone={formatPhone}

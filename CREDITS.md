@@ -16,5 +16,10 @@
 | Каска «Хан-Тенгри» | p-501.webp | Malis | Public domain | https://commons.wikimedia.org/wiki/File:Climbing_helmet_Petzl_Meteor_-_1.jpg |
 | Магнезия «Ақ Тас» 200 г | p-601.webp | Ondřej Mangl | Public domain | https://commons.wikimedia.org/wiki/File:Uhli%C4%8Ditan_ho%C5%99e%C4%8Dnat%C3%BD.PNG |
 | Мешочек для магнезии «Шарын» | p-602.webp | Derick Anies dcanies | CC0 | https://commons.wikimedia.org/wiki/File:Chalk_bag_(Unsplash).jpg |
+| Куртка «Боран Storm» | s-301.webp | добавлено участником команды Olzhik | уточнить у автора | ветка ski-catalog, public/images/bluejacket.png |
+| Куртка «Боран Warm» | s-302.webp | добавлено участником команды Olzhik | уточнить у автора | ветка ski-catalog, public/images/blackjaket.png |
+| Куртка «Боран Light» | s-303.webp | добавлено участником команды Olzhik | уточнить у автора | ветка ski-catalog, public/images/red-orangejaket.png |
+
+У лыж, сноубордов и комбинезонов фото пока нет — на их месте эмодзи.
 
 CC BY требует указывать автора; ссылки на лицензии: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/, CC0 — https://creativecommons.org/publicdomain/zero/1.0/
