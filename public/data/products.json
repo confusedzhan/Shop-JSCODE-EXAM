@@ -1,4 +1,18 @@
 [
+<<<<<<< HEAD
+  {"id": "p-101", "title": "Сноуборд «Шымбулак Ridge»", "category": "Сноуборды", "price": 119000, "rating": 4.8, "stock": 7, "icon": "🏂", "color": "#1d4ed8", "description": "Универсальная доска для трасс: прощает ошибки и подходит для прогресса.", "specs": ["Ростовки: 150–160 см", "Жёсткость: средняя", "Форма: directional twin"], "link": "https://brand.example/ridge"},
+  {"id": "p-102", "title": "Сноуборд «Туюксу Powder»", "category": "Сноуборды", "price": 164000, "rating": 4.7, "stock": 4, "icon": "🏂", "color": "#0e7490", "description": "Широкий нос помогает держаться в свежем снегу.", "specs": ["Ростовки: 156–163 см", "Жёсткость: выше средней", "Форма: directional"], "link": "https://brand.example/powder"},
+  {"id": "p-103", "title": "Сноуборд детский «Барыс Mini»", "category": "Сноуборды", "price": 79000, "rating": 4.4, "stock": 0, "icon": "🏂", "color": "#a16207", "description": "Лёгкая мягкая доска для первых спусков ребёнка.", "specs": ["Ростовки: 110–130 см", "Жёсткость: мягкая"], "link": "https://brand.example/mini"},
+  {"id": "p-201", "title": "Лыжи «Алатау Carve»", "category": "Лыжи", "price": 139000, "rating": 4.6, "stock": 9, "icon": "🎿", "color": "#15803d", "description": "Карвинговые лыжи для подготовленных склонов.", "specs": ["Ростовки: 156–170 см", "Талия: 74 мм", "Уровень: уверенный"], "link": "https://brand.example/carve"},
+  {"id": "p-202", "title": "Лыжи «Алатау All-Ride»", "category": "Лыжи", "price": 175000, "rating": 4.9, "stock": 5, "icon": "🎿", "color": "#7c3aed", "description": "Для катания на трассе и рядом с ней.", "specs": ["Ростовки: 165–179 см", "Талия: 88 мм"], "link": "https://brand.example/all-ride"},
+  {"id": "p-203", "title": "Лыжи «Медеу Start»", "category": "Лыжи", "price": 89000, "rating": 4.3, "stock": 12, "icon": "🎿", "color": "#be123c", "description": "Мягкие и послушные лыжи для новичков.", "specs": ["Ростовки: 140–160 см", "Уровень: начальный"], "link": "javascript:alert('XSS через ссылку из JSON')"},
+  {"id": "p-301", "title": "Куртка «Боран Storm»", "category": "Куртки", "price": 54000, "rating": 4.7, "stock": 15, "icon": "🧥", "color": "#ea580c", "description": "Мембранная куртка с капюшоном под шлем.", "specs": ["Мембрана: 15 000 мм", "Размеры: S–XL", "Снегозащитная юбка"], "link": "https://brand.example/storm"},
+  {"id": "p-302", "title": "Куртка «Боран Warm»", "category": "Куртки", "price": 62000, "rating": 4.5, "stock": 8, "icon": "🧥", "color": "#475569", "description": "Тёплая куртка для морозных дней.", "specs": ["Утеплитель: синтетический", "Размеры: M–XL"], "link": "https://brand.example/warm"},
+  {"id": "p-303", "title": "Куртка «Боран Light»", "category": "Куртки", "price": 39000, "rating": 4.1, "stock": 10, "icon": "🧥", "color": "#0f766e", "description": "Лёгкая куртка для весеннего катания.", "specs": ["Мембрана: 10 000 мм", "Размеры: S–L"], "link": "https://brand.example/light"},
+  {"id": "p-401", "title": "Комбинезон «Көктөбе One»", "category": "Комбинезоны", "price": 98000, "rating": 4.6, "stock": 6, "icon": "⛷️", "color": "#b45309", "description": "Цельный комбинезон, снег не попадает на поясницу.", "specs": ["Мембрана: 10 000 мм", "Размеры: S–L"], "link": "https://brand.example/one"},
+  {"id": "p-402", "title": "Комбинезон «Көктөбе Pro»", "category": "Комбинезоны", "price": 124000, "rating": 4.8, "stock": 3, "icon": "⛷️", "color": "#334155", "description": "С вентиляцией и усиленными коленями.", "specs": ["Мембрана: 20 000 мм", "Размеры: M–XL"], "link": "https://brand.example/pro"},
+  {"id": "p-403", "title": "Комбинезон детский «Көктөбе Kids»", "category": "Комбинезоны", "price": 45000, "rating": 4.5, "stock": 11, "icon": "🧒", "color": "#ca8a04", "description": "Детский комбинезон со светоотражающими вставками.", "specs": ["Рост: 104–140 см", "Утеплитель: синтетический"], "link": "https://brand.example/kids"}
+=======
   { "id": "p-101", "title": "Динамическая верёвка «Туюксу 9.8»", "category": "Верёвки", "price": 74900, "rating": 4.8, "stock": 8, "icon": "🪢", "image": "products/p-101.webp", "color": "#0f766e",
     "description": "Универсальная одинарная верёвка 60 м для скалы и зала. Пропитка от влаги, середина отмечена цветом.",
     "specs": ["Диаметр: 9,8 мм", "Длина: 60 м", "Рывков UIAA: 7", "Вес: 63 г/м", "Пропитка: dry"],
@@ -47,4 +61,5 @@
     "description": "Мешочек с флисовой подкладкой, шнурком-затяжкой и держателем для щётки.",
     "specs": ["Объём: под ладонь", "Пояс в комплекте", "Держатель щётки"],
     "link": "https://brand.example/sharyn-bag" }
+>>>>>>> origin/main
 ]

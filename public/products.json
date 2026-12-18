@@ -1,0 +1,171 @@
+[
+  {
+    "id": "snowboards-1",
+    "name": "Snow Barys Ridge 1",
+    "category": "snowboards",
+    "price": 119000,
+    "sizes": [
+      "150",
+      "155",
+      "160"
+    ],
+    "image": "images/snowboards.svg",
+    "description": "Универсальный сноуборд для трасс и начинающих.",
+    "inStock": true
+  },
+  {
+    "id": "snowboards-2",
+    "name": "Tundrix Powder",
+    "category": "snowboards",
+    "price": 164000,
+    "sizes": [
+      "156",
+      "159",
+      "163"
+    ],
+    "image": "images/snowboards.svg",
+    "description": "Широкий нос помогает держаться в свежем снегу.",
+    "inStock": true
+  },
+  {
+    "id": "snowboards-3",
+    "name": "Snow Barys Mini",
+    "category": "snowboards",
+    "price": 79000,
+    "sizes": [
+      "120",
+      "130",
+      "140"
+    ],
+    "image": "images/snowboards.svg",
+    "description": "Лёгкая доска для невысоких райдеров.",
+    "inStock": false
+  },
+  {
+    "id": "skis-1",
+    "name": "Aqshyn Carve",
+    "category": "skis",
+    "price": 139000,
+    "sizes": [
+      "156",
+      "163",
+      "170"
+    ],
+    "image": "images/skis.svg",
+    "description": "Карвинговые лыжи для подготовленных склонов.",
+    "inStock": true
+  },
+  {
+    "id": "skis-2",
+    "name": "Tundrix All-Ride",
+    "category": "skis",
+    "price": 175000,
+    "sizes": [
+      "165",
+      "172",
+      "179"
+    ],
+    "image": "images/skis.svg",
+    "description": "Лыжи для катания на трассе и рядом с ней.",
+    "inStock": true
+  },
+  {
+    "id": "skis-3",
+    "name": "Aqshyn Start",
+    "category": "skis",
+    "price": 89000,
+    "sizes": [
+      "140",
+      "150",
+      "160"
+    ],
+    "image": "images/skis.svg",
+    "description": "Мягкие и послушные лыжи для первых спусков.",
+    "inStock": true
+  },
+  {
+    "id": "jackets-1",
+    "name": "Aqshyn Storm",
+    "category": "jackets",
+    "price": 54000,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "images/blackjaket.png"
+    "description": "Мягкие и послушные лыжи для первых спусков.",
+    "inStock": true
+  },
+  
+  {
+    "id": "jackets-2",
+    "name": "Snow Barys Warm",
+    "category": "jackets",
+    "price": 62000,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "images/bluejacket.png",
+    "description": "Тёплая куртка синего цвета для морозных дней.",
+    "inStock": true
+  },
+  {
+    "id": "jackets-3",
+    "name": "Tundrix Light",
+    "category": "jackets",
+    "price": 39000,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "image": "images/red-orangejacket.png",
+    "description": "Лёгкая куртка для весеннего катания.",
+    "inStock": false
+  },
+  {
+    "id": "suits-1",
+    "name": "Tundrix One",
+    "category": "suits",
+    "price": 98000,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "image": "images/suits.svg",
+    "description": "Цельный комбинезон, защищает от снега на поясе.",
+    "inStock": true
+  },
+  {
+    "id": "suits-2",
+    "name": "Snow Barys Pro",
+    "category": "suits",
+    "price": 124000,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "images/suits.svg",
+    "description": "Комбинезон с вентиляцией и усиленными коленями.",
+    "inStock": true
+  },
+  {
+    "id": "suits-3",
+    "name": "Aqshyn Kids",
+    "category": "suits",
+    "price": 45000,
+    "sizes": [
+      "S",
+      "M"
+    ],
+    "image": "images/suits.svg",
+    "description": "Детский комбинезон со светоотражающими вставками.",
+    "inStock": true
+  }
+]
