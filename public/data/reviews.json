@@ -1,16 +1,9 @@
 [
-  {"id": "r-1", "productId": "p-101", "author": "Айгерим", "rating": 5,"date": "2026-10-02", "html": "<p><b>Отличная верёвка!</b> Лазили на Бутаковке весь сезон.</p><ul><li>мягкая, хорошо идёт через устройство</li><li>после дождя почти не намокла</li></ul>"},
-  {"id": "r-2", "productId": "p-101", "author": "Ержан", "rating": 4,"date": "2026-11-12", "html": "<p>Хорошая, но первые выходы <i>немного путалась</i>.</p><img src=x onerror=\"alert('XSS из отзыва')\">"},
-  {"id": "r-3", "productId": "p-201", "author": "Данияр", "rating": 5,"date": "2026-09-20", "html": "<p>Пояс не давит даже при долгом висе. <script>alert('XSS')</script>Рекомендую.</p>"},
-  {"id": "r-4", "productId": "p-201", "author": "Мадина", "rating": 4,"date": "2026-10-28", "html": "<p>Петель для снаряжения хватает, <a href=\"javascript:alert(1)\">подробнее</a>.</p>"},
-  {"id": "r-5", "productId": "p-301", "author": "Нурлан", "rating": 5,"date": "2026-11-01", "html": "<p>Наконец пролез свою 7a. Туфли <strong>держат на микрозацепках</strong>.</p>"},
-  {"id": "r-6", "productId": "p-403", "author": "Асель", "rating": 5,"date": "2026-08-15", "html": "<blockquote>Для страховки новичков в зале — лучше не найти.</blockquote>"},
-  {"id": "r-7", "productId": "p-501", "author": "Тимур", "rating": 4,"date": "2026-10-10", "html": "<p>Лёгкая, на голове почти не чувствуется.</p><svg onload=\"alert('svg')\"></svg>"},
-  {"id": "r-8", "productId": "s-101", "author": "Айгерим", "rating": 5,"date": "2026-02-14", "html": "<p><b>Отличная доска!</b> Каталась весь сезон.</p><ul><li>стабильная на скорости</li><li>легко входит в поворот</li></ul>"},
-  {"id": "r-9", "productId": "s-101", "author": "Ержан", "rating": 4,"date": "2026-03-02", "html": "<p>Хорошая, но <i>пришлось привыкать</i>.</p><img src=x onerror=\"alert('XSS из отзыва')\">"},
-  {"id": "r-10", "productId": "s-201", "author": "Данияр", "rating": 5,"date": "2026-01-20", "html": "<p>Отлично держат кант. <script>alert('XSS')</script>Рекомендую.</p>"},
-  {"id": "r-11", "productId": "s-201", "author": "Мадина", "rating": 4,"date": "2026-02-28", "html": "<p>Для моего уровня в самый раз, <a href=\"javascript:alert(1)\">подробнее</a>.</p>"},
-  {"id": "r-12", "productId": "s-301", "author": "Нурлан", "rating": 5,"date": "2026-12-05", "html": "<p>Не продувается, <strong>капюшон налезает на шлем</strong>.</p>"},
-  {"id": "r-13", "productId": "s-401", "author": "Асель", "rating": 5,"date": "2026-12-10", "html": "<blockquote>Падала много, снег внутрь не попал.</blockquote>"},
-  {"id": "r-14", "productId": "s-402", "author": "Тимур", "rating": 4,"date": "2026-12-12", "html": "<p>Вентиляция спасает в тёплый день.</p><svg onload=\"alert('svg')\"></svg>"}
+  {"id": "r-1", "productId": "p-101", "author": "Айгерим", "rating": 5, "date": "2026-02-14", "html": "<p><b>Отличная доска!</b> Каталась весь сезон.</p><ul><li>стабильная на скорости</li><li>легко входит в поворот</li></ul>"},
+  {"id": "r-2", "productId": "p-101", "author": "Ержан", "rating": 4, "date": "2026-03-02", "html": "<p>Хорошая, но <i>пришлось привыкать</i>.</p><img src=x onerror=\"alert('XSS из отзыва')\">"},
+  {"id": "r-3", "productId": "p-201", "author": "Данияр", "rating": 5, "date": "2026-01-20", "html": "<p>Отлично держат кант. <script>alert('XSS')</script>Рекомендую.</p>"},
+  {"id": "r-4", "productId": "p-201", "author": "Мадина", "rating": 4, "date": "2026-02-28", "html": "<p>Для моего уровня в самый раз, <a href=\"javascript:alert(1)\">подробнее</a>.</p>"},
+  {"id": "r-5", "productId": "p-301", "author": "Нурлан", "rating": 5, "date": "2026-12-05", "html": "<p>Не продувается, <strong>капюшон налезает на шлем</strong>.</p>"},
+  {"id": "r-6", "productId": "p-401", "author": "Асель", "rating": 5, "date": "2026-12-10", "html": "<blockquote>Падала много, снег внутрь не попал.</blockquote>"},
+  {"id": "r-7", "productId": "p-402", "author": "Тимур", "rating": 4, "date": "2026-12-12", "html": "<p>Вентиляция спасает в тёплый день.</p><svg onload=\"alert('svg')\"></svg>"}
 ]
