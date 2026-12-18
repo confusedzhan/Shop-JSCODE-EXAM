@@ -3,16 +3,16 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 const MODULES = [
   { n: 3, title: 'Витрина XSS', where: 'Отзывы о товаре с форматированием (DOMPurify)', to: '/security/xss' },
-  { n: 4, title: 'Стойкость пароля', where: 'Регистрация покупателя: разбор по шаблонам', to: '/account' },
+  { n: 4, title: 'Стойкость пароля', where: 'Проверка пароля по шаблонам, без регистрации', to: '/security/password' },
   { n: 6, title: 'Конструктор CSP', where: 'Служебная страница «Политика сайта», аудит', to: '/security/policy' },
-  { n: 9, title: 'Симулятор перебора', where: 'Вход: ограничение попыток с журналом', to: '/account' },
+  { n: 9, title: 'Симулятор перебора', where: 'Учебный вход: ограничение попыток с журналом', to: '/security/bruteforce' },
 ]
 
 const HYGIENE = [
   ['Вывод данных', 'Только {текст}; HTML отзывов — через DOMPurify'],
   ['Ссылки', 'Белый список http/https, rel="noopener noreferrer"'],
   ['Что уходит наружу', 'Ничего: данные покупателя и пароли остаются в браузере'],
-  ['Что хранится', 'В localStorage только id и количество товаров; сессия входа — только в памяти'],
+  ['Что хранится', 'В localStorage только id и количество товаров; аккаунтов и базы данных нет'],
   ['Чтение localStorage', 'JSON.parse в try/catch + проверка структуры'],
   ['Секреты', 'Их нет; .env в .gitignore'],
   ['Зависимости', 'package-lock.json, npm audit'],

@@ -2,7 +2,6 @@ import { useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState, ErrorState, Loading } from '../components/StatusView.jsx'
 import { LiquidCheckout } from '../components/ui/liquid-glass-checkout.tsx'
-import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useProducts } from '../context/ProductsContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
@@ -23,7 +22,6 @@ export default function CheckoutPage() {
   const navigate = useNavigate()
   const { status, error, reload } = useProducts()
   const { lines, count, total, clear } = useCart()
-  const { user } = useAuth()
 
   // Имитация оплаты: никакого запроса на сервер нет
   const onPay = useCallback(() => new Promise((resolve) => setTimeout(resolve, 900)), [])
@@ -57,7 +55,7 @@ export default function CheckoutPage() {
             amount={total}
             merchant="Shyn · снаряжение для скалолазания"
             cities={CITIES}
-            initialName={user?.name ?? ''}
+            initialName=""
             formatPhone={formatPhone}
             validate={validateCheckout}
             onPay={onPay}
