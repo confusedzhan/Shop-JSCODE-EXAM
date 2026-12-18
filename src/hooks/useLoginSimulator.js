@@ -1,24 +1,22 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { pbkdf2Hex, randomHex, safeEqual } from '../lib/crypto.js'
-
-const AuthContext = createContext(null)
 
 export const MAX_ATTEMPTS = 5 // модуль 9: попыток до блокировки
 export const BASE_LOCK_SECONDS = 30 // каждая следующая блокировка вдвое длиннее
 export const PBKDF2_ITERATIONS = 100_000
 const DUMMY_SALT = '00'.repeat(16)
 
+/** Учебный аккаунт: регистрации в магазине нет, базы данных тоже — он «зашит» в демо */
+export const DEMO_EMAIL = 'demo@shyn.kz'
+export const DEMO_PASSWORD = 'Shyn-2026!'
+
 /**
- * Имитация входа в личный кабинет с модулем 9 (симулятор перебора):
- * ограничение попыток с журналом и растущей блокировкой.
- * Сессия (кто вошёл) хранится только в памяти (state), не в localStorage.
- * Учебные аккаунты живут только в памяти вкладки: после перезагрузки их нет.
- * Пароль не хранится — только PBKDF2-хеш с солью, тоже в памяти.
+ * Модуль 9: симулятор перебора. Ограничение попыток входа с журналом и растущей блокировкой.
+ * Всё живёт в состоянии страницы: ничего не сохраняется и никуда не отправляется.
+ * Пароль учебного аккаунта не хранится открыто — при первой попытке считается PBKDF2-хеш со случайной солью.
  */
-export function AuthProvider({ children }) {
-  const accounts = useRef(new Map())
-  const [user, setUser] = useState(null)
-  const [logoutReason, setLogoutReason] = useState('')
+export function useLoginSimulator() {
+  const account = useRef(null)
   const [guard, setGuard] = useState({ failures: 0, lockouts: 0, lockedUntil: 0 })
   const [journal, setJournal] = useState([])
 
@@ -26,21 +24,12 @@ export function AuthProvider({ children }) {
     setJournal((prev) => [{ id: randomHex(6), time: new Date(), ...entry }, ...prev].slice(0, 50))
   }, [])
 
-  const register = useCallback(
-    async ({ name, email, password }) => {
-      const key = email.trim().toLowerCase()
-      if (accounts.current.has(key)) throw new Error('Аккаунт с такой почтой уже создан в этой вкладке')
+  const getAccount = useCallback(async () => {
+    if (!account.current) {
       const salt = randomHex(16)
-      const hash = await pbkdf2Hex(password, salt, PBKDF2_ITERATIONS)
-      accounts.current.set(key, { name: name.trim(), email: key, salt, hash })
-      log({ email: key, result: 'register', note: 'Аккаунт создан (хеш PBKDF2 в памяти)' })
-    },
-    [log],
-  )
-
-  const logout = useCallback((reason = 'Вы вышли из аккаунта') => {
-    setUser(null)
-    setLogoutReason(reason)
+      account.current = { email: DEMO_EMAIL, salt, hash: await pbkdf2Hex(DEMO_PASSWORD, salt, PBKDF2_ITERATIONS) }
+    }
+    return account.current
   }, [])
 
   const login = useCallback(
@@ -53,15 +42,14 @@ export function AuthProvider({ children }) {
         throw new Error(`Слишком много попыток. Подождите ${wait} с`)
       }
 
-      const account = accounts.current.get(key)
+      const demo = await getAccount()
+      const found = key === demo.email ? demo : null
       // Хешируем даже для несуществующей почты: время ответа не выдаёт, есть ли аккаунт
-      const hash = await pbkdf2Hex(password, account?.salt ?? DUMMY_SALT, PBKDF2_ITERATIONS)
-      const ok = Boolean(account) && safeEqual(hash, account.hash)
+      const hash = await pbkdf2Hex(password, found?.salt ?? DUMMY_SALT, PBKDF2_ITERATIONS)
+      const ok = Boolean(found) && safeEqual(hash, found.hash)
 
       if (ok) {
         setGuard({ failures: 0, lockouts: 0, lockedUntil: 0 })
-        setUser({ email: key, name: account.name })
-        setLogoutReason('')
         log({ email: key, result: 'success', note: 'Вход выполнен' })
         return
       }
@@ -79,7 +67,7 @@ export function AuthProvider({ children }) {
       // Одинаковое сообщение для «нет такой почты» и «неверный пароль»
       throw new Error(`Неверная почта или пароль. Осталось попыток: ${MAX_ATTEMPTS - failures}`)
     },
-    [guard, log],
+    [guard, log, getAccount],
   )
 
   const resetGuard = useCallback(() => {
@@ -87,26 +75,5 @@ export function AuthProvider({ children }) {
     log({ email: '—', result: 'reset', note: 'Блокировка сброшена кнопкой (так же легко её обойдёт атакующий)' })
   }, [log])
 
-  const value = useMemo(
-    () => ({
-      user,
-      logoutReason,
-      guard,
-      journal,
-      register,
-      login,
-      logout,
-      resetGuard,
-    }),
-    [user, logoutReason, guard, journal, register, login, logout, resetGuard],
-  )
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth используется вне AuthProvider')
-  return ctx
+  return { guard, journal, login, resetGuard }
 }
