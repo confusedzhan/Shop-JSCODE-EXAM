@@ -3,6 +3,6 @@ import { SHOP_NAME } from '../lib/config.js'
 
 export function useDocumentTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} — ${SHOP_NAME}` : `${SHOP_NAME} — снаряжение для скалолазания`
+    document.title = title ? `${title} — ${SHOP_NAME}` : `${SHOP_NAME} — горное снаряжение`
   }, [title])
 }

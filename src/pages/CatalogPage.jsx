@@ -56,7 +56,7 @@ export default function CatalogPage() {
   return (
     <>
       {/* Первый экран — только фон-фотография, каталог появляется при прокрутке */}
-      <section className="intro" aria-label="Shyn — снаряжение для скалолазания">
+      <section className="intro" aria-label="Shyn — горное снаряжение">
         <button type="button" className="intro-hint" onClick={scrollToCatalog}>
           Смотреть каталог
           <span className="intro-arrow" aria-hidden="true">↓</span>
@@ -66,8 +66,8 @@ export default function CatalogPage() {
       <div id="catalog" className="catalog-content">
       <section className="hero">
         <div>
-          <h1>Снаряжение для скалолазания</h1>
-          <p>Верёвки, обвязки, скальные туфли и страховка — для скал Тянь-Шаня и скалодрома. Учебный магазин со встроенными модулями защиты.</p>
+          <h1>Горное снаряжение</h1>
+          <p>Для скал и склонов Тянь-Шаня: верёвки, обвязки, скальные туфли и страховка, а ещё лыжи, сноуборды и одежда для катания. Учебный магазин: оплата — имитация.</p>
         </div>
         <span className="hero-art" aria-hidden="true">🧗</span>
       </section>

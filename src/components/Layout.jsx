@@ -18,7 +18,7 @@ function Header() {
             <img className="logo-mark" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="40" height="40" />
             <span>
               <strong>{SHOP_NAME}</strong>
-              <small>снаряжение для скалолазания</small>
+              <small>горное снаряжение</small>
             </span>
           </Link>
           <CatalogMenu />
