@@ -31,7 +31,6 @@ function Header() {
 
         {/* Клик по любой ссылке меню закрывает мобильное меню */}
         <nav id="main-nav" className={open ? 'nav open' : 'nav'} onClick={(e) => e.target.closest('a') && setOpen(false)}>
-          <NavLink to="/" end className={navClass}>Каталог</NavLink>
           <NavLink to="/security" className={navClass}>Безопасность</NavLink>
           <NavLink to="/cart" className={({ isActive }) => `${navClass({ isActive })} cart-link`}>
             🛒 Корзина
