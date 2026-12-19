@@ -11,6 +11,12 @@ function required(name, fallbackForDev) {
   throw new Error(`Переменная окружения ${name} обязательна в production`)
 }
 
+/** Настройки TLS для mysql2: проверяем сертификат сервера всегда */
+export function sslOptions(db) {
+  if (!db.ssl) return undefined
+  return db.sslCa ? { ca: db.sslCa, rejectUnauthorized: true } : { rejectUnauthorized: true }
+}
+
 export const config = {
   isProd,
   isTest,
@@ -24,6 +30,8 @@ export const config = {
     password: env.DB_PASSWORD ?? '',
     database: env.DB_NAME ?? 'shyn',
     ssl: env.DB_SSL === 'true',
+    // Сертификат CA облачной базы (Aiven и др.) — содержимое PEM одной переменной
+    sslCa: env.DB_SSL_CA ? env.DB_SSL_CA.replace(/\\n/g, '\n') : undefined,
   },
   jwtSecret: required('JWT_SECRET', 'dev-only-secret-change-me'),
   jwtTtl: env.JWT_TTL ?? '2h',

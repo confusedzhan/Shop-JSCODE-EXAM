@@ -1,0 +1,27 @@
+# Render Blueprint: Dashboard → New → Blueprint → этот репозиторий.
+# Render соберёт Dockerfile (сайт + API в одном контейнере). База MySQL — внешняя (TiDB Cloud / Aiven),
+# её строку подключения нужно ввести при создании (sync: false = значение спросят в интерфейсе).
+services:
+  - type: web
+    name: shyn
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_CA
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: LOG_LEVEL
+        value: info

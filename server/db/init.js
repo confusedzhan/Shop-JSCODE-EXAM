@@ -5,13 +5,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import bcrypt from 'bcryptjs'
 import mysql from 'mysql2/promise'
-import { config } from '../src/config.js'
+import { config, sslOptions } from '../src/config.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const DATA_DIR = process.env.SEED_DATA_DIR ?? path.resolve(here, '../../public/data')
 
 function connectionOptions(withDatabase) {
-  const common = { multipleStatements: true, charset: 'utf8mb4', ssl: config.db.ssl ? { rejectUnauthorized: true } : undefined }
+  const common = { multipleStatements: true, charset: 'utf8mb4', ssl: sslOptions(config.db) }
   if (config.db.url) return { uri: config.db.url, ...common }
   return {
     ...common,
@@ -91,15 +91,18 @@ async function seedData(conn, log) {
     log(`Отзывы: добавлено ${reviews.length}`)
   }
 
-  // Администратор из переменных окружения (пароль в коде не хранится)
+  // Администратор из переменных окружения (пароль в коде не хранится).
+  // .env — источник истины: при каждом db:init пароль и роль администратора приводятся к значениям из .env
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
   const password = process.env.ADMIN_PASSWORD
   if (email && password) {
     if (password.length < 8) throw new Error('ADMIN_PASSWORD — минимум 8 символов')
     const [[existing]] = await conn.query('SELECT id FROM users WHERE email = ?', [email])
     if (existing) {
-      await conn.execute("UPDATE users SET role = 'admin' WHERE id = ?", [existing.id])
-      log(`Администратор: ${email} (уже был, роль подтверждена)`)
+      // .env — источник истины: при каждом db:init роль и пароль приводятся к значениям из .env
+      const hash = await bcrypt.hash(password, config.bcryptRounds)
+      await conn.execute("UPDATE users SET role = 'admin', password_hash = ? WHERE id = ?", [hash, existing.id])
+      log(`Администратор: ${email} (уже был — роль и пароль обновлены из .env)`)
     } else {
       const hash = await bcrypt.hash(password, config.bcryptRounds)
       await conn.execute("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'admin')", [process.env.ADMIN_NAME ?? 'Администратор', email, hash])

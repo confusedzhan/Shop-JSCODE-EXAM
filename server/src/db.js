@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise'
-import { config } from './config.js'
+import { config, sslOptions } from './config.js'
 
 let pool = null
 
@@ -16,7 +16,7 @@ export function getPool() {
     charset: 'utf8mb4',
     timezone: 'Z',
     decimalNumbers: true,
-    ssl: config.db.ssl ? { rejectUnauthorized: true } : undefined,
+    ssl: sslOptions(config.db),
   }
   pool = config.db.url
     ? mysql.createPool({ uri: config.db.url, ...base })
