@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import CatalogMenu from './CatalogMenu.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { SHOP_DOMAIN, SHOP_NAME } from '../lib/config.js'
 
 function Header() {
   const { count } = useCart()
+  const { user, isAdmin, status } = useAuth()
   const [open, setOpen] = useState(false)
 
   const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')
@@ -31,6 +33,12 @@ function Header() {
 
         {/* Клик по любой ссылке меню закрывает мобильное меню */}
         <nav id="main-nav" className={open ? 'nav open' : 'nav'} onClick={(e) => e.target.closest('a') && setOpen(false)}>
+          {isAdmin && <NavLink to="/admin" className={navClass}>⚙️ Админка</NavLink>}
+          {status !== 'offline' && (
+            <NavLink to="/account" className={navClass}>
+              {user ? `👤 ${user.name.split(' ')[0]}` : '👤 Войти'}
+            </NavLink>
+          )}
           <NavLink to="/cart" className={({ isActive }) => `${navClass({ isActive })} cart-link`}>
             🛒 Корзина
             {count > 0 && <span className="badge" aria-label={`товаров: ${count}`}>{count}</span>}
@@ -46,8 +54,8 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <p>
-          <strong>{SHOP_NAME}</strong> · {SHOP_DOMAIN} — учебный проект по курсу «Продвинутый JavaScript».
-          Бренд и товары вымышлены, оплата — имитация, данные покупателя не покидают браузер.
+          <strong>{SHOP_NAME}</strong> · {SHOP_DOMAIN} — учебный проект по курсу «Advanced Backend &amp; DevOps».
+          Бренд и товары вымышлены, оплата — имитация (принимаются только тестовые карты).
         </p>
       </div>
     </footer>

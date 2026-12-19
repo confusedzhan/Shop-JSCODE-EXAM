@@ -1,0 +1,85 @@
+# Запуск всего проекта:  cp .env.example .env  →  docker compose up -d --build
+#   Магазин:     http://localhost:8080
+#   phpMyAdmin:  http://localhost:8081   (пользователь и пароль — MYSQL_USER / MYSQL_PASSWORD из .env)
+#   Prometheus:  http://localhost:9090
+#   Grafana:     http://localhost:3001   (admin / GRAFANA_ADMIN_PASSWORD)
+name: shyn
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?задайте в .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-shyn}
+      MYSQL_USER: ${MYSQL_USER:-shyn}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?задайте в .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER:-shyn}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE:-shyn}
+      JWT_SECRET: ${JWT_SECRET:?задайте в .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Локально по http: cookie без флага Secure. На хостинге с HTTPS уберите эту строку
+      COOKIE_SECURE: "false"
+    ports:
+      - "8080:3000"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    depends_on: [app]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    depends_on: [prometheus]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+
+volumes:
+  db-data:
+  prometheus-data:
+  grafana-data:

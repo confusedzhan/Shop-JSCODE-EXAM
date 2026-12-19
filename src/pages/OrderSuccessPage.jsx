@@ -11,8 +11,8 @@ export default function OrderSuccessPage() {
   if (!order) {
     return (
       <EmptyState icon="🧾" title="Информации о заказе нет">
-        <p className="muted">Данные заказа нигде не сохраняются, поэтому после перезагрузки их не видно.</p>
-        <Link to="/" className="btn">В каталог</Link>
+        <p className="muted">Свои заказы можно посмотреть в личном кабинете.</p>
+        <Link to="/account" className="btn">Мои заказы</Link>
       </EmptyState>
     )
   }
@@ -21,7 +21,7 @@ export default function OrderSuccessPage() {
     <div className="card success-card">
       <p className="status-icon" aria-hidden="true">🎉</p>
       <h1>Спасибо, {order.name}!</h1>
-      <p>Заказ <strong className="mono">{order.id}</strong> оформлен (имитация).</p>
+      <p>Заказ <strong className="mono">{order.id}</strong> оформлен{order.saved ? '' : ' (имитация)'}.</p>
       <dl className="kv">
         <dt>Товаров</dt><dd>{order.count}</dd>
         <dt>Сумма</dt><dd>{formatPrice(order.total)}</dd>
@@ -30,9 +30,14 @@ export default function OrderSuccessPage() {
         <dt>Получение</dt><dd>самовывоз</dd>
       </dl>
       <p className="muted small">
-        Никакие данные не отправлены: оплата и заказ — имитация, всё осталось в браузере. Обратите внимание на вкладку Network.
+        {order.saved
+          ? 'Заказ сохранён в базе данных. Оплата — имитация: из номера карты сервер сохранил только 4 последние цифры.'
+          : 'Сервер недоступен: оплата и заказ — имитация, всё осталось в браузере.'}
       </p>
-      <Link to="/" className="btn">Продолжить покупки</Link>
+      <div className="buy-row">
+        <Link to="/" className="btn">Продолжить покупки</Link>
+        {order.saved && <Link to="/account" className="btn btn-ghost">Мои заказы</Link>}
+      </div>
     </div>
   )
 }
