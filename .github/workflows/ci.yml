@@ -1,0 +1,83 @@
+# CI/CD: проверка кода, тесты с настоящим MySQL, сборка Docker-образа и деплой.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Фронтенд — lint и сборка
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  backend:
+    name: Бэкенд — unit и интеграционные тесты
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=3s --health-retries=30
+    env:
+      TEST_DB_EXTERNAL: "1"
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  docker:
+    name: Docker — сборка образа
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t shyn:${{ github.sha }} .
+
+  deploy:
+    name: Деплой на Render
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # Render сам собирает Dockerfile из репозитория; здесь мы только запускаем деплой.
+      # Ссылка Deploy Hook хранится в секрете репозитория RENDER_DEPLOY_HOOK_URL (Settings → Secrets → Actions)
+      - name: Запустить деплой
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Секрет RENDER_DEPLOY_HOOK_URL не задан — деплой пропущен"
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"
