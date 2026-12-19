@@ -19,4 +19,15 @@ export default defineConfig({
   // Маршрутизация через HashRouter, поэтому обновление внутренней страницы не даёт 404.
   base: './',
   plugins: [react(), stripCspInDev()],
+  // В режиме разработки запросы /api и /metrics уходят на Express-сервер (папка server/, порт 3000)
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
+  preview: {
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
 })

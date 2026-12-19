@@ -1,7 +1,10 @@
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import { ProductsProvider } from './context/ProductsContext.jsx'
+import AccountPage from './pages/AccountPage.jsx'
+import AdminPage from './pages/admin/AdminPage.jsx'
 import CartPage from './pages/CartPage.jsx'
 import CatalogPage from './pages/CatalogPage.jsx'
 import CheckoutPage from './pages/CheckoutPage.jsx'
@@ -17,20 +20,24 @@ import ProductPage from './pages/ProductPage.jsx'
 export default function App() {
   return (
     <HashRouter>
-      <ProductsProvider>
-        <CartProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<CatalogPage />} />
-              <Route path="product/:id" element={<ProductPage />} />
-              <Route path="cart" element={<CartPage />} />
-              <Route path="checkout" element={<CheckoutPage />} />
-              <Route path="order/success" element={<OrderSuccessPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </CartProvider>
-      </ProductsProvider>
+      <AuthProvider>
+        <ProductsProvider>
+          <CartProvider>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<CatalogPage />} />
+                <Route path="product/:id" element={<ProductPage />} />
+                <Route path="cart" element={<CartPage />} />
+                <Route path="checkout" element={<CheckoutPage />} />
+                <Route path="order/success" element={<OrderSuccessPage />} />
+                <Route path="account" element={<AccountPage />} />
+                <Route path="admin" element={<AdminPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+            </Routes>
+          </CartProvider>
+        </ProductsProvider>
+      </AuthProvider>
     </HashRouter>
   )
 }
